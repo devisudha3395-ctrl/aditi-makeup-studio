@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditi Makeup Studio & Academy | Nawada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0708;
+      --card: #160d10;
+      --maroon: #4a101d;
+      --gold: #d4af37;
+      --gold-soft: #f1d77e;
+      --text: #f8f3f0;
+      --muted: #c7b8b3;
+      --ok: #1f8a5b;
+      --no: #b83244;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #280a12 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 7, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { font-family: 'Cinzel', serif; color: var(--gold); font-weight: 700; font-size: 1rem; }
+    .nav-btns { display: flex; gap: 8px; }
+    button {
+      cursor: pointer; border: none; border-radius: 10px;
+      padding: 9px 14px; font-weight: 600; font-size: 0.85rem;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #1a1004; }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-no { background: var(--no); color: #fff; }
+    .btn-del { background: #3b171d; color: #ffb3be; border: 1px solid #7d2c3a; }
+
+    .hero {
+      text-align: center; padding: 44px 18px 30px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .hero h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2rem; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 10px auto 18px; }
+
+    .container { max-width: 1050px; margin: 0 auto; padding: 20px 16px; }
+    .section-title {
+      font-family: 'Cinzel', serif; color: var(--gold);
+      font-size: 1.35rem; margin: 24px 0 12px;
+      border-left: 4px solid var(--gold); padding-left: 10px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab { background: var(--card); color: var(--muted); border: 1px solid rgba(212,175,55,0.25); }
+    .tab.active { background: var(--maroon); color: var(--gold-soft); border-color: var(--gold); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .cat { font-size: 0.75rem; color: var(--gold-soft); text-transform: uppercase; letter-spacing: 0.6px; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--gold); }
+
+    .booking-box, .admin-panel {
+      background: var(--card); border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 16px; padding: 18px; margin-top: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    input, select, textarea {
+      width: 100%; background: #0d0709; color: var(--text);
+      border: 1px solid rgba(212,175,55,0.3); border-radius: 10px; padding: 10px;
+      font-family: inherit;
+    }
+    .msg { margin-top: 10px; font-size: 0.9rem; color: var(--gold-soft); }
+
+    .booking-item {
+      background: #0e0709; border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .pending { background: #4a3708; color: #ffe38f; }
+    .approved { background: #124630; color: #8ff0c2; }
+    .rejected { background: #4f141d; color: #ff9fb0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Aditi Makeup Studio</div>
+    <div class="nav-btns">
+      <button class="btn-outline" onclick="scrollToBooking()">Book Now</button>
+      <button class="btn-gold" id="adminToggleBtn" onclick="handleAdminClick()">Admin Login</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Aditi Makeup Studio & Academy</h1>
+    <p>काली मंदिर, गुनामा / गोनामा, नवादा • फ़ोन: <strong>9353133985</strong><br>Bridal Makeup • Skin & O3 Facials • Hair • Nails • Manicure & Pedicure</p>
+    <button class="btn-gold" onclick="scrollToBooking()">Appointment Book करें</button>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Services & Price List</h2>
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="grid" id="servicesGrid"></div>
+
+    <div class="booking-box" id="bookingSection">
+      <h2 class="section-title" style="margin-top:0;">Book Appointment</h2>
+      <form id="bookingForm" class="form-grid">
+        <input type="text" id="custName" placeholder="आपका नाम *" required />
+        <input type="tel" id="custPhone" placeholder="मोबाइल नंबर *" required />
+        <select id="custService" required></select>
+        <input type="date" id="custDate" required />
+        <textarea id="custNote" placeholder="कोई खास डिमांड या समय (optional)" style="grid-column: 1 / -1;"></textarea>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn-gold">Booking Request भेजें</button>
+        </div>
+      </form>
+      <div class="msg" id="bookingMsg"></div>
+    </div>
+
+    <section class="admin-panel hidden" id="adminPanel">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div>
+          <h2 class="section-title" style="margin:0;">Admin Dashboard</h2>
+          <small id="adminUserLabel" style="color:var(--muted);"></small>
+        </div>
+        <button class="btn-outline" id="logoutBtn">Logout</button>
+      </div>
+
+      <h3 class="section-title">Booking Notifications (OK / नहीं होगा)</h3>
+      <div id="bookingsList"></div>
+
+      <h3 class="section-title">नई Service जोड़ें / Price अपडेट करें</h3>
+      <form id="serviceForm" class="form-grid">
+        <select id="srvCategory">
+          <option value="Makeup">Makeup</option>
+          <option value="Skin">Skin</option>
+          <option value="Hair">Hair</option>
+          <option value="Nail">Nail</option>
+          <option value="Manicure/Pedicure">Manicure/Pedicure</option>
+        </select>
+        <input type="text" id="srvName" placeholder="Service नाम (जैसे: O3+ Facial)" required />
+        <input type="number" id="srvPrice" placeholder="कीमत ₹ में (जैसे: 2500)" required />
+        <button type="submit" class="btn-gold">Save Service</button>
+      </form>
+      <div id="adminServicesList" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBQXmJYX54bkq-AmZik4cbJwz4Z8B136Gw",
+      authDomain: "aditi-makeup-studio.firebaseapp.com",
+      projectId: "aditi-makeup-studio",
+      storageBucket: "aditi-makeup-studio.firebasestorage.app",
+      messagingSenderId: "451765317300",
+      appId: "1:451765317300:web:b93a51b38f2026bcb231e1"
+    };
+
+    const ADMIN_EMAIL = "devisudha3395@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const DEFAULT_SERVICES = [
+      { category: "Makeup", name: "Bridal Makeup", price: 12000 },
+      { category: "Makeup", name: "Party Makeup", price: 2500 },
+      { category: "Makeup", name: "Engagement Makeup", price: 7500 },
+      { category: "Skin", name: "O3+ Facial", price: 2800 },
+      { category: "Skin", name: "Diamond Facial", price: 1800 },
+      { category: "Skin", name: "D-Tan & Cleanup", price: 900 },
+      { category: "Hair", name: "Hair Spa", price: 1200 },
+      { category: "Hair", name: "Keratin / Smoothening", price: 5500 },
+      { category: "Nail", name: "Nail Extensions", price: 2200 },
+      { category: "Manicure/Pedicure", name: "Luxury Manicure & Pedicure", price: 1600 }
+    ];
+
+    let services = [];
+    let activeCategory = "All";
+    let unsubBookings = null;
+
+    window.scrollToBooking = () => document.getElementById("bookingSection").scrollIntoView({ behavior: "smooth" });
+
+    window.handleAdminClick = async () => {
+      if (auth.currentUser?.email?.toLowerCase() === ADMIN_EMAIL) {
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      try {
+        const res = await signInWithPopup(auth, provider);
+        if (res.user.email?.toLowerCase() !== ADMIN_EMAIL) {
+          alert("यह Admin पैनल केवल " + ADMIN_EMAIL + " के लिए है।");
+          await signOut(auth);
+        }
+      } catch (e) {
+        alert("Login error: " + e.message);
+      }
+    };
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    async function seedDefaultServicesIfEmpty() {
+      const snap = await getDocs(collection(db, "services"));
+      if (snap.empty) {
+        for (const s of DEFAULT_SERVICES) {
+          await addDoc(collection(db, "services"), s);
+        }
+      }
+    }
+
+    function renderCategories() {
+      const cats = ["All", "Makeup", "Skin", "Hair", "Nail", "Manicure/Pedicure"];
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = cats.map(c =>
+        `<button class="tab ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    window.setCategory = (cat) => {
+      activeCategory = cat;
+      renderCategories();
+      renderServices();
+    };
+
+    function renderServices() {
+      const filtered = activeCategory === "All" ? services : services.filter(s => s.category === activeCategory);
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = filtered.map(s => `
+        <div class="card">
+          <div>
+            <div class="cat">${s.category}</div>
+            <h3 style="margin-top:4px;">${s.name}</h3>
+          </div>
+          <div>
+            <div class="price">₹${Number(s.price).toLocaleString("en-IN")}</div>
+            <button class="btn-outline" style="width:100%; margin-top:8px;" onclick="selectService('${s.name.replace(/'/g, "\\'")}')">Select Service</button>
+          </div>
+        </div>
+      `).join("");
+
+      const select = document.getElementById("custService");
+      select.innerHTML = services.map(s => `<option value="${s.name} (₹${s.price})">${s.name} — ₹${s.price}</option>`).join("");
+
+      const adminSrv = document.getElementById("adminServicesList");
+      adminSrv.innerHTML = services.map(s => `
+        <div class="booking-item">
+          <div><strong>${s.name}</strong> <span style="color:var(--muted);">(${s.category})</span> — <span style="color:var(--gold);">₹${s.price}</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-outline" onclick="editPrice('${s.id}', ${s.price})">Price बदलें</button>
+            <button class="btn-del" onclick="removeService('${s.id}')">हटाएँ</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.selectService = (name) => {
+      const sel = document.getElementById("custService");
+      for (const opt of sel.options) {
+        if (opt.value.startsWith(name)) { sel.value = opt.value; break; }
+      }
+      scrollToBooking();
+    };
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("bookingMsg");
+      try {
+        await addDoc(collection(db, "bookings"), {
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          service: document.getElementById("custService").value,
+          date: document.getElementById("custDate").value,
+          note: document.getElementById("custNote").value.trim(),
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        msg.textContent = "बुकिंग रिक्वेस्ट भेज दी गई है! Studio से कन्फ़र्मेशन का इंतज़ार करें।";
+      } catch (err) {
+        msg.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("serviceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "services"), {
+        category: document.getElementById("srvCategory").value,
+        name: document.getElementById("srvName").value.trim(),
+        price: Number(document.getElementById("srvPrice").value)
+      });
+      e.target.reset();
+    });
+
+    window.editPrice = async (id, oldPrice) => {
+      const val = prompt("नई कीमत (₹) लिखें:", oldPrice);
+      if (val && !isNaN(val)) {
+        await updateDoc(doc(db, "services", id), { price: Number(val) });
+      }
+    };
+
+    window.removeService = async (id) => {
+      if (confirm("क्या आप यह सर्विस हटाना चाहते हैं?")) {
+        await deleteDoc(doc(db, "services", id));
+      }
+    };
+
+    window.setBookingStatus = async (id, status) => {
+      await updateDoc(doc(db, "bookings", id), { status });
+    };
+
+    function listenBookings() {
+      if (unsubBookings) unsubBookings();
+      const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"));
+      unsubBookings = onSnapshot(q, (snap) => {
+        const list = document.getElementById("bookingsList");
+        if (snap.empty) {
+          list.innerHTML = "<p style='color:var(--muted);'>अभी कोई बुकिंग नहीं है।</p>";
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const b = d.data();
+          const st = b.status || "pending";
+          const stText = st === "approved" ? "OK / Confirmed" : st === "rejected" ? "नहीं होगा" : "Pending";
+          return `
+            <div class="booking-item">
+              <div>
+                <strong>${b.name}</strong> (${b.phone}) • <span style="color:var(--gold);">${b.service}</span><br/>
+                <small style="color:var(--muted);">Date: ${b.date || "-"} ${b.note ? "• " + b.note : ""}</small>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge ${st}">${stText}</span>
+                <button class="btn-ok" onclick="setBookingStatus('${d.id}', 'approved')">OK</button>
+                <button class="btn-no" onclick="setBookingStatus('${d.id}', 'rejected')">नहीं होगा</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      const panel = document.getElementById("adminPanel");
+      const btn = document.getElementById("adminToggleBtn");
+      if (user && user.email?.toLowerCase() === ADMIN_EMAIL) {
+        panel.classList.remove("hidden");
+        btn.textContent = "Admin Panel";
+        document.getElementById("adminUserLabel").textContent = "Logged in: " + user.email;
+        listenBookings();
+      } else {
+        panel.classList.add("hidden");
+        btn.textContent = "Admin Login";
+        if (unsubBookings) { unsubBookings(); unsubBookings = null; }
+      }
+    });
+
+    onSnapshot(collection(db, "services"), (snap) => {
+      services = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCategories();
+      renderServices();
+    });
+
+    seedDefaultServicesIfEmpty();
+  </script>
+</body>
+</html>
