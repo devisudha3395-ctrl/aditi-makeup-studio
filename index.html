@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aditi Makeup Studio & Academy | Nawada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0c0608;
@@ -22,38 +22,39 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top, #330d18 0%, var(--bg) 62%);
+      background: radial-gradient(circle at top, #350d19 0%, var(--bg) 62%);
       color: var(--text);
       font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
       min-height: 100vh;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
+      line-height: 1.55;
     }
 
     /* Mandatory Gmail Gate */
     .gate-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: radial-gradient(circle at top, #3d0f1d 0%, #090406 72%);
+      background: radial-gradient(circle at top, #3e0f1e 0%, #090406 72%);
       display: flex; align-items: center; justify-content: center;
       padding: 20px;
     }
     .gate-card {
-      width: 100%; max-width: 420px;
+      width: 100%; max-width: 430px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 22px;
+      border-radius: 22px;
+      padding: 30px 24px;
       text-align: center;
-      box-shadow: 0 22px 54px rgba(0,0,0,0.68);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.72);
     }
-    .gate-card h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.55rem; margin-bottom: 8px; }
-    .gate-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .gate-card h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.6rem; margin-bottom: 8px; }
+    .gate-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
     .gate-actions { display: flex; flex-direction: column; gap: 10px; }
 
     /* Top Ribbon */
     header {
       position: sticky; top: 0; z-index: 40;
       background: rgba(16, 8, 12, 0.95);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .top-row {
@@ -81,7 +82,7 @@
 
     button {
       cursor: pointer; border: none; border-radius: 10px;
-      padding: 10px 15px; font-weight: 600; font-size: 0.86rem;
+      padding: 10px 15px; font-weight: 600; font-size: 0.85rem;
     }
     .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #1b1104; }
     .btn-ghost { background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.18); }
@@ -90,18 +91,43 @@
     .btn-no { background: var(--no); color: #fff; }
     .btn-del { background: var(--del); color: #ffd0d8; border: 1px solid #a93b4f; }
 
-    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 20px 16px; }
     .panel {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+      border-radius: 20px; padding: 22px; margin-bottom: 18px;
     }
     .hero {
-      text-align: center; padding: 26px 14px;
-      background: linear-gradient(180deg, rgba(216,178,76,0.11), rgba(24,13,18,0.45));
-      border-radius: 16px; border: 1px solid rgba(216,178,76,0.22);
+      text-align: center; padding: 30px 16px;
+      background: linear-gradient(180deg, rgba(216,178,76,0.14), rgba(24,13,18,0.5));
+      border-radius: 18px; border: 1px solid rgba(216,178,76,0.25);
     }
-    .hero h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.9rem; }
-    .hero p { color: var(--muted); margin: 10px auto 18px; max-width: 640px; }
+    .hero h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.95rem; }
+    .hero p { color: var(--muted); margin: 10px auto 18px; max-width: 680px; }
+
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .info-card {
+      background: #12090d; border: 1px solid rgba(216,178,76,0.24);
+      border-radius: 15px; padding: 15px;
+    }
+    .info-card h3 { color: var(--gold-soft); font-size: 0.98rem; margin-bottom: 6px; }
+    .info-card p { color: var(--muted); font-size: 0.85rem; }
+
+    .mom-tribute {
+      margin-top: 16px;
+      background: linear-gradient(135deg, rgba(77,16,31,0.55), rgba(18,9,13,0.92));
+      border: 1px solid var(--gold);
+      border-radius: 18px; padding: 20px;
+    }
+    .mom-tribute h2 { font-family: 'Cinzel', serif; color: var(--gold-soft); font-size: 1.25rem; margin-bottom: 8px; }
+    .mom-tribute p { color: #f6ece8; font-size: 0.93rem; }
+    .mom-quote {
+      margin-top: 10px; padding-left: 12px;
+      border-left: 3px solid var(--gold);
+      color: var(--gold-soft); font-style: italic; font-size: 0.88rem;
+    }
 
     .section-title {
       font-family: 'Cinzel', serif; color: var(--gold);
@@ -152,8 +178,13 @@
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
     .pending { background: #4a3708; color: #ffe599; }
     .approved { background: #124630; color: #92f2c5; }
-    .rejected { background: #521520; color: #ffa6b6; }
+    .rejected, .cancelled { background: #521520; color: #ffa6b6; }
     .msg { margin-top: 10px; color: var(--gold-soft); font-size: 0.9rem; }
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+      padding: 16px; border-top: 1px solid rgba(216,178,76,0.16);
+      margin-top: 24px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -195,10 +226,35 @@
       <section class="panel" id="tab-home">
         <div class="hero">
           <h1>Aditi Makeup Studio & Academy</h1>
-          <p>काली मंदिर, गोनामा/गुनामा, नवादा • फ़ोन: <strong>9353133985</strong><br>Bridal Makeup • Skin & O3 Facials • Hair • Nails • Manicure & Pedicure</p>
+          <p>काली मंदिर, गोनामा/गुनामा, नवादा • फ़ोन: <strong>9353133985</strong><br>जहाँ हर दुल्हन और हर चेहरा आत्मविश्वास, शालीनता और निखार के साथ चमकता है।</p>
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
             <button class="btn-gold" onclick="switchTab('services')">Services देखें</button>
-            <button class="btn-outline" onclick="switchTab('booking')">Request भेजें</button>
+            <button class="btn-outline" onclick="switchTab('booking')">Booking Request भेजें</button>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Bridal & Party Artistry</h3>
+            <p>हर स्किन टोन के हिसाब से लॉन्ग-लास्टिंग ब्राइडल, इंगेजमेंट और पार्टी मेकअप।</p>
+          </div>
+          <div class="info-card">
+            <h3>Skin, Hair & Academy</h3>
+            <p>O3+ फेशियल, हेयर स्पा, नेल्स, मैनीक्योर-पेडीक्योर और प्रोफेशनल ब्यूटी ट्रेनिंग।</p>
+          </div>
+          <div class="info-card">
+            <h3>Hygiene & Personal Care</h3>
+            <p>साफ़-सुथरा माहौल, भरोसेमंद प्रोडक्ट्स और अपॉइंटमेंट के हिसाब से समय।</p>
+          </div>
+        </div>
+
+        <div class="mom-tribute">
+          <h2>हमारी प्रेरणा — मम्मी को समर्पित</h2>
+          <p>
+            Aditi Makeup Studio & Academy की असली नींव मेरी मम्मी के त्याग, धैर्य और संस्कारों पर टिकी है। उन्होंने हमेशा सिखाया कि काम चाहे छोटा हो या बड़ा, उसमें ईमानदारी, अपनापन और सम्मान होना चाहिए। हर ग्राहक का मुस्कुराता चेहरा और हर नई शुरुआत उन्हीं के आशीर्वाद का फल है।
+          </p>
+          <div class="mom-quote">
+            “माँ की दुआएँ और मेहनत ही सबसे बड़ा श्रृंगार है — इन्हीं के भरोसे हर कदम आगे बढ़ता है।”
           </div>
         </div>
       </section>
@@ -229,7 +285,7 @@
               <button type="button" class="chip" onclick="toggleDemand(this, 'Early Morning Slot')">Early Morning Slot</button>
               <button type="button" class="chip" onclick="toggleDemand(this, 'Family / Group Combo')">Family / Group Combo</button>
             </div>
-            <textarea id="custNote" rows="2" placeholder="यहाँ अपनी खास डिमांड या पसंद का समय लिखें (optional)"></textarea>
+            <textarea id="custNote" rows="2" placeholder="यहाँ अपनी खास डिमांड या मैसेज लिखें (optional)"></textarea>
           </div>
 
           <div style="grid-column:1 / -1;">
@@ -239,9 +295,9 @@
         <div class="msg" id="bookingMsg"></div>
       </section>
 
-      <!-- MY BOOKINGS -->
+      <!-- MY BOOKINGS (Customer can view, cancel/reject, and delete own request) -->
       <section class="panel hidden" id="tab-mybookings">
-        <h2 class="section-title">मेरी Bookings</h2>
+        <h2 class="section-title">मेरी Bookings & Messages</h2>
         <div id="myBookingsList"></div>
       </section>
 
@@ -266,6 +322,10 @@
         <div id="ownerServicesList" style="margin-top:10px;"></div>
       </section>
     </main>
+
+    <footer>
+      Aditi Makeup Studio & Academy • काली मंदिर, गोनामा/गुनामा, नवादा • 9353133985
+    </footer>
   </div>
 
   <script type="module">
@@ -317,19 +377,14 @@
         btn.classList.add("selected");
       }
       const ta = document.getElementById("custNote");
-      const customLines = ta.value
-        .split(",")
-        .map(x => x.trim())
-        .filter(x => x && !["Bridal Trial","Home Service","Soft Glam Look","Extra Volume / Lashes","Early Morning Slot","Family / Group Combo"].includes(x));
+      const presets = ["Bridal Trial","Home Service","Soft Glam Look","Extra Volume / Lashes","Early Morning Slot","Family / Group Combo"];
+      const customLines = ta.value.split(",").map(x => x.trim()).filter(x => x && !presets.includes(x));
       ta.value = [...selectedDemands, ...customLines].join(", ");
     };
 
     window.loginWithGmail = async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        document.getElementById("gateMsg").textContent = "Login नहीं हो सका: " + e.message;
-      }
+      try { await signInWithPopup(auth, provider); }
+      catch (e) { document.getElementById("gateMsg").textContent = "Login नहीं हो सका: " + e.message; }
     };
 
     window.logoutGmail = () => signOut(auth);
@@ -422,6 +477,24 @@
       document.getElementById("bookingMsg").textContent = "रिक्वेस्ट भेज दी गई है! My Bookings में स्टेटस देखें।";
     });
 
+    /* Customer actions on their own booking */
+    window.cancelMyBooking = async (id) => {
+      const user = auth.currentUser;
+      if (!user) return;
+      if (confirm("क्या आप अपनी यह बुकिंग रिक्वेस्ट कैंसल/रिजेक्ट करना चाहते हैं?")) {
+        await updateDoc(doc(db, "bookings", id), { status: "cancelled" });
+      }
+    };
+
+    window.deleteMyBooking = async (id) => {
+      const user = auth.currentUser;
+      if (!user) return;
+      if (confirm("क्या आप अपना यह मैसेज/रिक्वेस्ट डिलीट करना चाहते हैं?")) {
+        await deleteDoc(doc(db, "bookings", id));
+      }
+    };
+
+    /* Owner actions */
     document.getElementById("serviceForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (auth.currentUser?.email?.toLowerCase() !== OWNER_EMAIL) return;
@@ -474,14 +547,14 @@
         el.innerHTML = snap.docs.map(d => {
           const b = d.data();
           const st = b.status || "pending";
-          const stText = st === "approved" ? "Accepted (OK)" : st === "rejected" ? "नहीं होगा" : "Pending";
+          const stText = st === "approved" ? "Accepted (OK)" : st === "rejected" ? "नहीं होगा" : st === "cancelled" ? "Customer ने कैंसल किया" : "Pending";
           return `
             <div class="req-card">
               <div class="req-top">
                 <div>
                   <strong>${b.name}</strong> (${b.phone}) • <span style="color:var(--gold);">${b.service}</span><br/>
                   <small style="color:var(--muted);">Date: ${b.date || "-"} • Timing: ${b.timing || "Set नहीं"} • ${b.userEmail || ""}</small>
-                  ${b.note ? `<div style="margin-top:4px; color:var(--gold-soft); font-size:0.84rem;">Demand: ${b.note}</div>` : ""}
+                  ${b.note ? `<div style="margin-top:4px; color:var(--gold-soft); font-size:0.84rem;">Demand/Message: ${b.note}</div>` : ""}
                 </div>
                 <span class="badge ${st}">${stText}</span>
               </div>
@@ -527,22 +600,26 @@
       unsubMy = onSnapshot(qMy, (snap) => {
         const el = document.getElementById("myBookingsList");
         if (snap.empty) {
-          el.innerHTML = "<p style='color:var(--muted);'>आपकी कोई बुकिंग नहीं है।</p>";
+          el.innerHTML = "<p style='color:var(--muted);'>आपकी कोई बुकिंग या मैसेज नहीं है।</p>";
           return;
         }
         el.innerHTML = snap.docs.map(d => {
           const b = d.data();
           const st = b.status || "pending";
-          const stText = st === "approved" ? "Accepted (OK)" : st === "rejected" ? "नहीं होगा" : "Pending";
+          const stText = st === "approved" ? "Accepted (OK)" : st === "rejected" ? "नहीं होगा" : st === "cancelled" ? "Cancelled" : "Pending";
           return `
             <div class="req-card">
               <div class="req-top">
                 <div>
                   <strong>${b.service}</strong><br/>
                   <small style="color:var(--muted);">Date: ${b.date || "-"} • Timing: ${b.timing || "जल्द तय होगा"}</small>
-                  ${b.note ? `<div style="margin-top:4px; color:var(--gold-soft); font-size:0.84rem;">Demand: ${b.note}</div>` : ""}
+                  ${b.note ? `<div style="margin-top:4px; color:var(--gold-soft); font-size:0.84rem;">आपका मैसेज/डिमांड: ${b.note}</div>` : ""}
                 </div>
                 <span class="badge ${st}">${stText}</span>
+              </div>
+              <div class="req-controls">
+                ${st === "pending" ? `<button class="btn-no" style="padding:7px 12px;" onclick="cancelMyBooking('${d.id}')">कैंसल / रिजेक्ट करें</button>` : ""}
+                <button class="btn-del" style="padding:7px 12px;" onclick="deleteMyBooking('${d.id}')">मैसेज डिलीट करें</button>
               </div>
             </div>
           `;
